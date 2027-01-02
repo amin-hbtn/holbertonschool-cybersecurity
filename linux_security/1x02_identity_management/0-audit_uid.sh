@@ -1,2 +1,2 @@
 #!/bin/bash
-awk -F: '$3==0 && NR>1 {print $1}' $1
+awk -F: '$3==0 && $1 != "root" {print $1}' $1
