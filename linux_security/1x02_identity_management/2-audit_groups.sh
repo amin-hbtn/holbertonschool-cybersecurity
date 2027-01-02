@@ -1,6 +1,7 @@
 #!/bin/bash
 passwd_file="$1"
-while IFS=: read -r user _ uid _; do
+while read -r line; do
+  IFS=: read -r user _ uid _ <<< "$line"
   if [[ "$uid" =~ ^[0-9]+$ ]] && (( uid >= 1000 )); then
     groups=" $(id -nG "$user" 2>/dev/null || true) "
     for group in docker disk shadow; do
