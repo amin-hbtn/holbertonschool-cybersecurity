@@ -1,7 +1,5 @@
-#!/usr/bin/env bash
-
+#!/bin/bash
 passwd_file="$1"
-
 while IFS=: read -r user _ uid _; do
   if [[ "$uid" =~ ^[0-9]+$ ]] && (( uid >= 1000 )); then
     groups=" $(id -nG "$user" 2>/dev/null || true) "
