@@ -9,7 +9,7 @@ EOF
 
 chmod 440 "$SUDOERS_FILE"
 
-if ! visudo -cf "$SUDOERS_FILE"; then
+if ! visudo -c -f "$SUDOERS_FILE"; then
     rm -f "$SUDOERS_FILE"
     exit 1
 fi
