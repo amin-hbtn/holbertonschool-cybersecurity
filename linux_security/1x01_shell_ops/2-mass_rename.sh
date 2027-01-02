@@ -1,2 +1,2 @@
 #!/bin/bash
-ls -a $1/*.log | xargs -I {} mv {} {}.log.old
+find $1 -type f  -name *.log | xargs -I {} mv {} {}.log.old
